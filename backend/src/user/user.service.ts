@@ -8,9 +8,13 @@ export class UserService {
   constructor(
     @InjectRepository(UserEntity)
     private readonly userRepo: Repository<UserEntity>,
-  ) {}
-
-  findByUsername(username: string) {
-    return this.userRepo.findOne({ where: { username, deleted: false } });
+  ){
+    
+  }
+  async validateCredentials(username:string,password:string){
+    return {
+      username,
+      password,
+    }
   }
 }
