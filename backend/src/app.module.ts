@@ -5,6 +5,8 @@ import { AuthModule } from './auth/auth.module';
 import {ConfigModule,ConfigService} from '@nestjs/config';
 import {TypeOrmModule} from '@nestjs/typeorm';           // 引入TypeOrmModule模块
 import {UserEntity} from './user/entities/user.entity'
+import {UserRoleEntity} from './user/entities/user-role.entity'
+import {RoleEntity} from './user/entities/role.entity'
 import { UserModule } from './user/user.module';
 @Module({
   imports: [
@@ -19,7 +21,9 @@ import { UserModule } from './user/user.module';
         password:config.get<string>('POSTGRES_PASSWORD','123456'),
         database:config.get<string>('POSTGRES_DB','knowledge_hub'),
         entities:[
-          UserEntity
+          UserEntity,
+          UserRoleEntity,
+          RoleEntity
         ],
         synchronize:true,
         logging:true    //开发时开启日志，生产环境关闭
